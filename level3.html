@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoQuest - Level 3</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101d35;
+  color: white;
+  text-align: center;
+}
+
+.card {
+  background: #1c2d4d;
+  width: 95%;
+  max-width: 1400px;
+  margin: 35px auto;
+  padding: 25px;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+iframe {
+  width: 100%;
+  height: 600px;
+  border: 0;
+  border-radius: 10px;
+}
+
+input {
+  padding: 12px;
+  font-size: 17px;
+  border-radius: 7px;
+  border: none;
+  margin: 10px;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 17px;
+  border: none;
+  border-radius: 8px;
+  background: #ffcc45;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#continue {
+  display: none;
+  margin-top: 15px;
+}
+
+.mode {
+  color: #ffcc45;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🌍 GeoQuest</h1>
+  <h2>Level 3: No Move</h2>
+  <p class="mode">NO MOVE • ONE PANORAMA</p>
+
+  <p>Explore your surroundings, but you cannot move!</p>
+
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!4v1796164230756!6m8!1m7!1sMeB8xo5cxr0RMhDwCs0Dug!2m2!1d65.4333732448608!2d-19.16053562690695!3f196.46464654395606!4f-1.557191859080291!5f0.7928958568309845"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+
+  <h3>Which country are you in?</h3>
+
+  <input id="answer" type="text" placeholder="Enter country">
+  <button onclick="checkAnswer()">Check</button>
+
+  <p id="message"></p>
+
+  <button id="continue" onclick="location.href='level4.html'">
+    Continue to Level 4 →
+  </button>
+
+  <p><a href="index.html" style="color:#ffcc45;">Back to Home</a></p>
+</div>
+
+<script>
+function checkAnswer() {
+  const answer = document.getElementById("answer").value.trim().toLowerCase();
+
+  if (answer === "iceland") {
+    document.getElementById("message").textContent =
+      "Correct! You completed Level 3! 🎉";
+
+    localStorage.setItem("geoquest_level4_unlocked", "true");
+    document.getElementById("continue").style.display = "inline-block";
+  } else {
+    document.getElementById("message").textContent =
+      "Not quite! Look around and try again.";
+  }
+}
+</script>
+
+</body>
+</html>
